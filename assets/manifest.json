@@ -1,0 +1,50 @@
+[
+  {
+    "path": "public/assets/spring.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 304400
+  },
+  {
+    "path": "public/assets/spring-small.webp",
+    "width": 960,
+    "height": 540,
+    "bytes": 90080
+  },
+  {
+    "path": "public/assets/summer.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 346862
+  },
+  {
+    "path": "public/assets/summer-small.webp",
+    "width": 960,
+    "height": 540,
+    "bytes": 106696
+  },
+  {
+    "path": "public/assets/autumn.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 311206
+  },
+  {
+    "path": "public/assets/autumn-small.webp",
+    "width": 960,
+    "height": 540,
+    "bytes": 95508
+  },
+  {
+    "path": "public/assets/winter.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 352172
+  },
+  {
+    "path": "public/assets/winter-small.webp",
+    "width": 960,
+    "height": 540,
+    "bytes": 102072
+  }
+]

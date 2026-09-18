@@ -1,0 +1,732 @@
+{
+  "anchors": [
+    {
+      "id": "kii",
+      "point": [
+        315.53,
+        615.748
+      ],
+      "clearance": 9.812711079915365
+    },
+    {
+      "id": "satsuma",
+      "point": [
+        83.296,
+        694.607
+      ],
+      "clearance": 8.335000356038412
+    },
+    {
+      "id": "hyuga",
+      "point": [
+        117.151,
+        694.534
+      ],
+      "clearance": 10.721875826517742
+    },
+    {
+      "id": "higo",
+      "point": [
+        105.774,
+        655.892
+      ],
+      "clearance": 11.327908833821613
+    },
+    {
+      "id": "osumi",
+      "point": [
+        105.216,
+        717.737
+      ],
+      "clearance": 6.926500956217448
+    },
+    {
+      "id": "chikugo",
+      "point": [
+        98.256,
+        628.522
+      ],
+      "clearance": 6
+    },
+    {
+      "id": "kozuke",
+      "point": [
+        452.988,
+        470.582
+      ],
+      "clearance": 13.437500000000002
+    },
+    {
+      "id": "hizen",
+      "point": [
+        67.989,
+        627.955
+      ],
+      "clearance": 8.34649658203125
+    },
+    {
+      "id": "chikuzen",
+      "point": [
+        93.422,
+        613.962
+      ],
+      "clearance": 6.854375203450521
+    },
+    {
+      "id": "buzen",
+      "point": [
+        119.097,
+        616.501
+      ],
+      "clearance": 7.203752517700195
+    },
+    {
+      "id": "bungo",
+      "point": [
+        136.05,
+        641.299
+      ],
+      "clearance": 10.17333984375
+    },
+    {
+      "id": "iki",
+      "point": [
+        60.706,
+        597.015
+      ],
+      "clearance": 2
+    },
+    {
+      "id": "tsushima",
+      "point": [
+        49.895,
+        555.84
+      ],
+      "clearance": 3
+    },
+    {
+      "id": "tosa",
+      "point": [
+        193.716,
+        643.479
+      ],
+      "clearance": 7.142997741699219
+    },
+    {
+      "id": "awa-shikoku",
+      "point": [
+        256.248,
+        601.014
+      ],
+      "clearance": 11.428995768229168
+    },
+    {
+      "id": "sanuki",
+      "point": [
+        239.401,
+        586.144
+      ],
+      "clearance": 5.498135884602865
+    },
+    {
+      "id": "iyo",
+      "point": [
+        182.562,
+        621.369
+      ],
+      "clearance": 7.6020050048828125
+    },
+    {
+      "id": "awaji",
+      "point": [
+        277.29,
+        583.633
+      ],
+      "clearance": 3
+    },
+    {
+      "id": "nagato",
+      "point": [
+        127.135,
+        581.476
+      ],
+      "clearance": 10.20220947265625
+    },
+    {
+      "id": "suo",
+      "point": [
+        156.239,
+        586.821
+      ],
+      "clearance": 8.126993815104166
+    },
+    {
+      "id": "aki",
+      "point": [
+        177.336,
+        564.778
+      ],
+      "clearance": 10.404332478841146
+    },
+    {
+      "id": "bingo",
+      "point": [
+        204.995,
+        551.966
+      ],
+      "clearance": 10.805333455403645
+    },
+    {
+      "id": "bitchu",
+      "point": [
+        227.255,
+        561.542
+      ],
+      "clearance": 6
+    },
+    {
+      "id": "bizen",
+      "point": [
+        243.504,
+        559.631
+      ],
+      "clearance": 8.15032958984375
+    },
+    {
+      "id": "mimasaka",
+      "point": [
+        239.49,
+        540.316
+      ],
+      "clearance": 10
+    },
+    {
+      "id": "harima",
+      "point": [
+        269.526,
+        548.245
+      ],
+      "clearance": 10.000371297200521
+    },
+    {
+      "id": "iwami",
+      "point": [
+        156.405,
+        564.252
+      ],
+      "clearance": 7.041999816894531
+    },
+    {
+      "id": "izumo",
+      "point": [
+        197.094,
+        529.743
+      ],
+      "clearance": 8.346500396728516
+    },
+    {
+      "id": "hoki",
+      "point": [
+        225.534,
+        526.179
+      ],
+      "clearance": 6.008758544921876
+    },
+    {
+      "id": "oki",
+      "point": [
+        217.515,
+        478.97
+      ],
+      "clearance": 3
+    },
+    {
+      "id": "inaba",
+      "point": [
+        258.955,
+        526.299
+      ],
+      "clearance": 8
+    },
+    {
+      "id": "tajima",
+      "point": [
+        276.252,
+        524.093
+      ],
+      "clearance": 8.542989095052084
+    },
+    {
+      "id": "tanba",
+      "point": [
+        301.774,
+        538.888
+      ],
+      "clearance": 9.304667154947916
+    },
+    {
+      "id": "tango",
+      "point": [
+        290.954,
+        516.462
+      ],
+      "clearance": 5
+    },
+    {
+      "id": "settsu",
+      "point": [
+        298.517,
+        555.456
+      ],
+      "clearance": 6
+    },
+    {
+      "id": "izumi",
+      "point": [
+        300.081,
+        580.718
+      ],
+      "clearance": 2
+    },
+    {
+      "id": "yamato",
+      "point": [
+        325.074,
+        590.222
+      ],
+      "clearance": 9.858662923177084
+    },
+    {
+      "id": "yamashiro",
+      "point": [
+        317.459,
+        549.028
+      ],
+      "clearance": 5
+    },
+    {
+      "id": "kawachi",
+      "point": [
+        311.56,
+        577.8
+      ],
+      "clearance": 3
+    },
+    {
+      "id": "wakasa",
+      "point": [
+        321.861,
+        524.677
+      ],
+      "clearance": 3
+    },
+    {
+      "id": "echizen",
+      "point": [
+        341.476,
+        495.977
+      ],
+      "clearance": 9.316253662109375
+    },
+    {
+      "id": "kaga",
+      "point": [
+        354.178,
+        482.104
+      ],
+      "clearance": 7.596168518066406
+    },
+    {
+      "id": "noto",
+      "point": [
+        367.746,
+        431.242
+      ],
+      "clearance": 4.7676645914713545
+    },
+    {
+      "id": "etchu",
+      "point": [
+        393.222,
+        465.241
+      ],
+      "clearance": 9.264251708984375
+    },
+    {
+      "id": "echigo",
+      "point": [
+        448.806,
+        431.518
+      ],
+      "clearance": 11.143123626708984
+    },
+    {
+      "id": "sado",
+      "point": [
+        428.508,
+        390.759
+      ],
+      "clearance": 4
+    },
+    {
+      "id": "iga",
+      "point": [
+        336.597,
+        560.005
+      ],
+      "clearance": 4
+    },
+    {
+      "id": "ise",
+      "point": [
+        346.162,
+        579.967
+      ],
+      "clearance": 8.72753397623698
+    },
+    {
+      "id": "shima",
+      "point": [
+        364.3,
+        581.624
+      ],
+      "clearance": 2
+    },
+    {
+      "id": "owari",
+      "point": [
+        367.858,
+        538.814
+      ],
+      "clearance": 7.171788533528645
+    },
+    {
+      "id": "mikawa",
+      "point": [
+        388.287,
+        547.196
+      ],
+      "clearance": 9.177505493164062
+    },
+    {
+      "id": "totomi",
+      "point": [
+        411.695,
+        555.22
+      ],
+      "clearance": 9.596125284830729
+    },
+    {
+      "id": "suruga",
+      "point": [
+        430.701,
+        544.037
+      ],
+      "clearance": 6.4880015055338545
+    },
+    {
+      "id": "izu",
+      "point": [
+        454.773,
+        553.284
+      ],
+      "clearance": 6
+    },
+    {
+      "id": "sagami",
+      "point": [
+        466.935,
+        526.019
+      ],
+      "clearance": 7.186248779296875
+    },
+    {
+      "id": "kai",
+      "point": [
+        437.761,
+        516.221
+      ],
+      "clearance": 11.51528803507487
+    },
+    {
+      "id": "musashi",
+      "point": [
+        475.33,
+        502.106
+      ],
+      "clearance": 15.192331949869793
+    },
+    {
+      "id": "awa-boso",
+      "point": [
+        497.352,
+        541.909
+      ],
+      "clearance": 4
+    },
+    {
+      "id": "kazusa",
+      "point": [
+        504.264,
+        528.875
+      ],
+      "clearance": 7.238258361816405
+    },
+    {
+      "id": "shimosa",
+      "point": [
+        503.507,
+        505.701
+      ],
+      "clearance": 7.850004831949869
+    },
+    {
+      "id": "hitachi",
+      "point": [
+        510.812,
+        486.097
+      ],
+      "clearance": 10.320747375488281
+    },
+    {
+      "id": "omi",
+      "point": [
+        336.398,
+        535.822
+      ],
+      "clearance": 11.630833943684896
+    },
+    {
+      "id": "mino",
+      "point": [
+        359.954,
+        518.613
+      ],
+      "clearance": 10.072294871012371
+    },
+    {
+      "id": "hida",
+      "point": [
+        383.801,
+        491.281
+      ],
+      "clearance": 12.075327555338543
+    },
+    {
+      "id": "shinano",
+      "point": [
+        415.695,
+        484.481
+      ],
+      "clearance": 16.868832906087242
+    },
+    {
+      "id": "shimotsuke",
+      "point": [
+        491.595,
+        460.017
+      ],
+      "clearance": 17.61925760904948
+    },
+    {
+      "id": "mutsu",
+      "point": [
+        550.267,
+        309.37
+      ],
+      "clearance": 23.449370066324867
+    },
+    {
+      "id": "dewa",
+      "point": [
+        500.236,
+        362.504
+      ],
+      "clearance": 18.312366485595703
+    }
+  ],
+  "adjacency": [
+    {
+      "provinces": [
+        "yamashiro",
+        "omi"
+      ],
+      "near": 66
+    },
+    {
+      "provinces": [
+        "yamashiro",
+        "yamato"
+      ],
+      "near": 27
+    },
+    {
+      "provinces": [
+        "yamato",
+        "kii"
+      ],
+      "near": 109
+    },
+    {
+      "provinces": [
+        "yamato",
+        "kawachi"
+      ],
+      "near": 36
+    },
+    {
+      "provinces": [
+        "omi",
+        "mino"
+      ],
+      "near": 53
+    },
+    {
+      "provinces": [
+        "ise",
+        "iga"
+      ],
+      "near": 37
+    },
+    {
+      "provinces": [
+        "ise",
+        "shima"
+      ],
+      "near": 19
+    },
+    {
+      "provinces": [
+        "izumo",
+        "iwami"
+      ],
+      "near": 37
+    },
+    {
+      "provinces": [
+        "izumo",
+        "hoki"
+      ],
+      "near": 36
+    },
+    {
+      "provinces": [
+        "aki",
+        "suo"
+      ],
+      "near": 23
+    },
+    {
+      "provinces": [
+        "aki",
+        "bingo"
+      ],
+      "near": 62
+    },
+    {
+      "provinces": [
+        "sagami",
+        "musashi"
+      ],
+      "near": 48
+    },
+    {
+      "provinces": [
+        "sagami",
+        "kai"
+      ],
+      "near": 36
+    },
+    {
+      "provinces": [
+        "shinano",
+        "hida"
+      ],
+      "near": 71
+    },
+    {
+      "provinces": [
+        "shinano",
+        "kai"
+      ],
+      "near": 70
+    },
+    {
+      "provinces": [
+        "kai",
+        "suruga"
+      ],
+      "near": 107
+    },
+    {
+      "provinces": [
+        "kai",
+        "sagami"
+      ],
+      "near": 33
+    },
+    {
+      "provinces": [
+        "echizen",
+        "wakasa"
+      ],
+      "near": 17
+    },
+    {
+      "provinces": [
+        "echizen",
+        "kaga"
+      ],
+      "near": 47
+    },
+    {
+      "provinces": [
+        "bizen",
+        "harima"
+      ],
+      "near": 20
+    },
+    {
+      "provinces": [
+        "bizen",
+        "bitchu"
+      ],
+      "near": 40
+    },
+    {
+      "provinces": [
+        "bizen",
+        "mimasaka"
+      ],
+      "near": 50
+    },
+    {
+      "provinces": [
+        "chikuzen",
+        "hizen"
+      ],
+      "near": 42
+    },
+    {
+      "provinces": [
+        "chikuzen",
+        "buzen"
+      ],
+      "near": 47
+    },
+    {
+      "provinces": [
+        "chikuzen",
+        "chikugo"
+      ],
+      "near": 25
+    },
+    {
+      "provinces": [
+        "mutsu",
+        "dewa"
+      ],
+      "near": 340
+    }
+  ]
+}
