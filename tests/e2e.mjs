@@ -9,20 +9,21 @@ async function context({tutorial=true,storage=true,images=true,mobile=false}={})
  await p.clock.install({time:new Date('2026-09-18T00:00:00Z')});
  await p.addInitScript(({tutorial,storage})=>{
    if(!storage){Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError');}});return;}
-   if(tutorial)localStorage.setItem('shogun:tutorial','seen');
+   if(tutorial)localStorage.setItem('shogun:tutorial','table-v2');
    if(!localStorage.getItem('shogun:settings'))localStorage.setItem('shogun:settings',JSON.stringify({season:'spring',time:'morning',motion:'system',quality:'auto'}));
  },{tutorial,storage});
  if(!images)await p.route('**/*.webp',r=>r.abort());
  await p.goto(root);return {c,p};
 }
+async function tutorial(p){await p.locator('#tutorial-next').click();await p.locator('#tutorial-province').click();await p.locator('#tutorial-next').click();await p.locator('#tutorial-place').click();await p.locator('#tutorial-next').click();await p.locator('#begin').click();}
 async function choose(p,id){await p.locator('#province-picker').selectOption(id);}
 async function place(p,id){await choose(p,id);await p.locator('#place-banner').click();}
 async function check(name,fn){try{await fn();results.push({name,status:'passed'});console.log('PASS',name);}catch(e){results.push({name,status:'failed',error:e.message});console.error('FAIL',name,e.message);throw e;}}
 try{
- await check('first visit, tutorial, source spoiler protection, scene preset',async()=>{
-  const {c,p}=await context({tutorial:false});await expect(p.locator('#modal')).toBeVisible();await expect(p.getByRole('button',{name:'Unfold the map'})).toBeVisible();await p.locator('#begin').click();await expect(p.locator('#modal')).not.toBeVisible();await expect(p.locator('#remaining')).toHaveText('5 banners remaining');
+ await check('first visit, interactive tutorial, source spoiler protection, local lighting',async()=>{
+  const {c,p}=await context({tutorial:false});await expect(p.locator('#modal')).toBeVisible();await expect(p.locator('#modal-title')).toHaveText('A place to pause.');await tutorial(p);await expect(p.locator('#modal')).not.toBeVisible();await expect(p.locator('#remaining')).toHaveText('5 banners remaining');
   await p.locator('#about').click();await expect(p.locator('#modal-content')).toContainText('unlock at the end');await p.keyboard.press('Escape');
-  await p.locator('#scene-button').click();await p.locator('#spring-sunrise').click();await expect(p.locator('body')).toHaveAttribute('data-season','spring');await expect(p.locator('body')).toHaveAttribute('data-time','morning');
+  await p.locator('#scene-button').click();await expect(p.locator('#time-setting')).toHaveCount(0);await p.keyboard.press('Escape');await expect(p.locator('body')).toHaveAttribute('data-season','spring');await expect(p.locator('body')).toHaveAttribute('data-time','evening');
   await p.waitForFunction(()=>document.querySelector('#landscape').style.backgroundImage.includes('spring'));
   await p.screenshot({path:'test-results/spring-desktop.png',fullPage:true});await c.close();
  });
@@ -45,12 +46,13 @@ try{
  });
  await check('JST midnight rollover in an open tab',async()=>{
   const {c,p}=await context();await place(p,'satsuma');await p.clock.setSystemTime(new Date('2026-09-18T15:00:01Z'));await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await expect(p.locator('#puzzle-date')).toContainText('2026-09-19');await expect(p.locator('#puzzle-title')).toHaveText('The water at the center');await expect(p.locator('#remaining')).toContainText('5');
-  const old=await p.evaluate(()=>JSON.parse(localStorage.getItem('shogun:1450-v1:2026-09-18')));expect(old.guesses).toEqual(['satsuma']);await c.close();
+  const old=await p.evaluate(()=>JSON.parse(localStorage.getItem('shogun:1450-v2-30:2026-09-18')));expect(old.guesses).toEqual(['satsuma']);await c.close();
  });
  await check('scene controls, all seasons and light treatments, reduced motion, sound',async()=>{
   const {c,p}=await context();await p.locator('#scene-button').click();
   for(const season of ['summer','autumn','winter','spring']){await p.locator('#season-setting').selectOption(season);await expect(p.locator('body')).toHaveAttribute('data-season',season);await p.waitForFunction(s=>document.querySelector('#landscape').style.backgroundImage.includes(s),season);}
-  for(const time of ['afternoon','evening','night','morning']){await p.locator('#time-setting').selectOption(time);await expect(p.locator('body')).toHaveAttribute('data-time',time);}
+  await expect(p.locator('#time-setting')).toHaveCount(0);
+  for(const [utc,time] of [['2026-09-18T14:00:00Z','morning'],['2026-09-18T20:00:00Z','afternoon'],['2026-09-19T01:00:00Z','evening'],['2026-09-19T06:00:00Z','night']]){await p.clock.setSystemTime(new Date(utc));await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await expect(p.locator('body')).toHaveAttribute('data-time',time);}
   await p.locator('#motion-setting').selectOption('reduce');await p.locator('#quality-setting').selectOption('light');await p.keyboard.press('Escape');await expect(p.locator('body')).toHaveClass(/reduce-motion/);await expect(p.locator('#particles')).not.toBeVisible();await p.waitForFunction(()=>document.querySelector('#landscape').style.backgroundImage.includes('small'));
   await p.locator('#sound').click();await expect(p.locator('#sound')).toHaveAttribute('aria-pressed','true');await p.locator('#sound').click();await expect(p.locator('#sound')).toHaveAttribute('aria-pressed','false');await c.close();
  });
@@ -64,7 +66,21 @@ try{
   const {c,p}=await context({images:false});await expect(p.locator('body')).toHaveClass(/asset-fallback/);await place(p,'yamashiro');await expect(p.locator('#result')).toContainText('Found in 1');await c.close();
  });
  await check('blocked local storage preserves the current tab’s guesses',async()=>{
-  const {c,p}=await context({storage:false});await p.locator('#begin').click();await place(p,'satsuma');await place(p,'higo');await expect(p.locator('#guess-history li')).toHaveCount(2);await p.locator('#practice-mode').click();await place(p,'aki');await p.locator('#daily-mode').click();await expect(p.locator('#guess-history li')).toHaveCount(2);await place(p,'yamashiro');await expect(p.locator('#result')).toContainText('Found in 3');await c.close();
+  const {c,p}=await context({storage:false});await tutorial(p);await place(p,'satsuma');await place(p,'higo');await expect(p.locator('#guess-history li')).toHaveCount(2);await p.locator('#practice-mode').click();await place(p,'aki');await p.locator('#daily-mode').click();await expect(p.locator('#guess-history li')).toHaveCount(2);await place(p,'yamashiro');await expect(p.locator('#result')).toContainText('Found in 3');await c.close();
+ });
+ await check('all thirty practice journeys, final day, next-cycle rollover',async()=>{
+  const {c,p}=await context();await p.locator('#practice-mode').click();await expect(p.locator('#practice-puzzle option')).toHaveCount(30);
+  await p.locator('#practice-puzzle').selectOption('29');await expect(p.locator('#journey-number')).toHaveText('JOURNEY 30 / 30');await place(p,'satsuma');await expect(p.locator('#result')).toContainText('Found in 1');
+  await p.locator('#daily-mode').click();await p.clock.setSystemTime(new Date('2026-10-17T00:00:00Z'));await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await expect(p.locator('#journey-number')).toHaveText('JOURNEY 30 / 30');
+  await p.clock.setSystemTime(new Date('2026-10-18T00:00:00Z'));await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await expect(p.locator('#journey-number')).toHaveText('JOURNEY 01 / 30');await expect(p.locator('#remaining')).toHaveText('5 banners remaining');await c.close();
+ });
+ await check('legacy saves carry forward only for an unchanged destination',async()=>{
+  const {c,p}=await context();
+  await p.evaluate(()=>{localStorage.removeItem('shogun:1450-v2-30:2026-09-18');localStorage.setItem('shogun:1450-v1:2026-09-18',JSON.stringify({guesses:['satsuma'],status:'playing'}));});
+  await p.reload();await expect(p.locator('#guess-history li')).toHaveCount(1);
+  await p.evaluate(()=>localStorage.setItem('shogun:1450-v1:2026-10-03',JSON.stringify({guesses:['yamashiro'],status:'won'})));
+  await p.clock.setSystemTime(new Date('2026-10-03T00:00:00Z'));await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+  await expect(p.locator('#journey-number')).toHaveText('JOURNEY 16 / 30');await expect(p.locator('#guess-history li')).toHaveCount(0);await expect(p.locator('#remaining')).toHaveText('5 banners remaining');await c.close();
  });
  expect(errors).toEqual([]);
 }finally{fs.writeFileSync('test-results/report.json',JSON.stringify({results,errors},null,2));await browser.close();}

@@ -1,35 +1,37 @@
 import { automaticScene } from './engine';
+import { createSoundscape } from './audio';
 export function createEnvironment(settings,onChange) {
   const bg=document.querySelector('#landscape');
   const particles=document.querySelector('#particles');
-  let token=0, audio=null, active=null, particleKey=null;
+  let token=0, active=null, particleKey=null;
+  const sound=createSoundscape();
   function update() {
     const auto=automaticScene();
     const season=settings.season==='auto'?auto.season:settings.season;
-    const time=settings.time==='auto'?auto.time:settings.time;
+    // Lighting always follows the computer clock, including after tab resume.
+    const time=auto.time;
     document.body.dataset.season=season;document.body.dataset.time=time;
     document.body.classList.toggle('reduce-motion',settings.motion==='reduce');
     const labels={spring:'Spring blossoms',summer:'Green season',autumn:'Autumn leaves',winter:'Winter stillness'};
-    document.querySelector('#scene-label').textContent=`${labels[season]} · ${time==='morning'?'Sunrise':time[0].toUpperCase()+time.slice(1)}`;
-    const light=settings.quality==='light'||(settings.quality==='auto'&&(innerWidth<760||navigator.connection?.saveData));
+    document.querySelector('#scene-label').textContent=labels[season];
+    const light=settings.quality==='light'||(settings.quality==='auto'&&navigator.connection?.saveData);
     const path=`/assets/${season}${light?'-small':''}.webp`;
-    if(active!==path){active=path;const current=++token;const img=new Image();img.onload=()=>{if(current!==token)return;bg.style.backgroundImage=`url("${path}")`;document.body.classList.remove('asset-fallback');document.querySelector('#asset-status').textContent='A Kyoto-inspired garden · no time limit';};img.onerror=()=>{if(current===token){document.body.classList.add('asset-fallback');bg.style.backgroundImage='none';document.querySelector('#asset-status').textContent='Lightweight landscape · scenery image unavailable';}};img.src=path;}
+    if(active!==path){active=path;const current=++token;const img=new Image();img.onload=()=>{if(current!==token)return;bg.style.backgroundImage=`url("${path}")`;document.body.classList.remove('asset-fallback');document.querySelector('#asset-status').textContent='';};img.onerror=()=>{if(current===token){document.body.classList.add('asset-fallback');bg.style.backgroundImage='none';document.querySelector('#asset-status').textContent='';}};img.src=path;}
     const count=light?12:26;
+    let glow=document.querySelector('#fireflies');
+    if(!glow){glow=document.createElement('div');glow.id='fireflies';glow.setAttribute('aria-hidden','true');bg.parentElement.append(glow);glow.innerHTML=Array.from({length:24},(_,i)=>`<i style="--x:${8+(i*37)%84}%;--y:${18+(i*13)%44}%;--delay:${-i*1.3}s;--duration:${8+i%7}s;--drift:${20+i%5*12}px"></i>`).join('');}
+    let moon=document.querySelector('#moonlight');if(!moon){moon=document.createElement('div');moon.id='moonlight';moon.setAttribute('aria-hidden','true');bg.parentElement.append(moon);}
+
     if(particleKey!==`${season}-${count}`){particleKey=`${season}-${count}`;particles.innerHTML=Array.from({length:season==='summer'?8:count},(_,i)=>`<i style="--x:${(i*37)%101}%;--delay:${-i*1.7}s;--duration:${12+(i*7)%14}s;--size:${3+(i%4)*2}px;--drift:${40+(i*29)%180}px"></i>`).join('');}
     onChange?.();
   }
-  async function toggleSound() {
-    if(audio){await audio.close();audio=null;return false;}
-    const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('Audio is unavailable in this browser.');
-    audio=new Audio();await audio.resume();
-    const buffer=audio.createBuffer(1,audio.sampleRate*4,audio.sampleRate),data=buffer.getChannelData(0);let previous=0;
-    for(let i=0;i<data.length;i++){previous=(previous+Math.random()*.04-.02)/1.015;data[i]=previous;}
-    const wind=audio.createBufferSource();wind.buffer=buffer;wind.loop=true;
-    const low=audio.createBiquadFilter();low.type='lowpass';low.frequency.value=600;
-    const gain=audio.createGain();gain.gain.value=.28;wind.connect(low).connect(gain).connect(audio.destination);wind.start();
-    // A slow, original synthesized wind bed. No external recordings or autoplay.
-    return true;
-  }
-  document.addEventListener('visibilitychange',()=>{if(audio)document.hidden?audio.suspend():audio.resume();});
-  update();return {update,toggleSound};
+  let frame;
+  window.addEventListener('pointermove',event=>{
+    if(event.pointerType!=='mouse'||settings.motion==='reduce'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
+      document.documentElement.style.setProperty('--look-x',`${(event.clientX/innerWidth-.5)*-7}px`);
+      document.documentElement.style.setProperty('--look-y',`${(event.clientY/innerHeight-.5)*-3}px`);
+    });
+  },{passive:true});
+  update();return {update,toggleSound:sound.toggle,playPlacement:sound.place,sound};
 }

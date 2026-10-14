@@ -1,4 +1,4 @@
-export const COLLECTION_VERSION = '1450-v1';
+export const COLLECTION_VERSION = '1450-v2-30';
 export const EPOCH = '2026-09-18';
 export const MAX_GUESSES = 5;
 export function japanDate(now = new Date()) {
@@ -8,7 +8,7 @@ export function puzzleIndex(date, count) {
   const day = Math.floor((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${EPOCH}T00:00:00Z`))/86400000);
   return ((day % count) + count) % count;
 }
-export function storageKey(date) { return `shogun:${COLLECTION_VERSION}:${date}`; }
+export function storageKey(date, era='muromachi') { return era==='muromachi'?`shogun:${COLLECTION_VERSION}:${date}`:`shogun:eras-v1:${era}:${date}`; }
 export function newState() { return {guesses:[],status:'playing'}; }
 export function restoreState(value, answer, provinceIds) {
   try {
@@ -36,8 +36,8 @@ export function direction(from,to) {
   const dirs=[['N','north','↑'],['NE','northeast','↗'],['E','east','→'],['SE','southeast','↘'],['S','south','↓'],['SW','southwest','↙'],['W','west','←'],['NW','northwest','↖']];
   const [short,name,arrow]=dirs[Math.round(angle/45)%8];return {short,name,arrow};
 }
-export function shareText(date,state,mode='daily') {
-  return `The Shogun’s Map${mode==='practice'?' · Practice':''}\n${date} · ${state.status==='won'?state.guesses.length:'X'}/5\n${state.guesses.map((_,i)=>state.status==='won'&&i===state.guesses.length-1?'🟥':'⬜').join('')}\nA quiet journey through medieval Japan.`;
+export function shareText(date,state,mode='daily',era='Muromachi') {
+  return `The Shogun’s Map${mode==='practice'?' · Practice':''} · ${era}\n${date} · ${state.status==='won'?state.guesses.length:'X'}/5\n${state.guesses.map((_,i)=>state.status==='won'&&i===state.guesses.length-1?'🟥':'⬜').join('')}\nA quiet journey through Japan.`;
 }
 export function automaticScene(now=new Date()) {
   const md=(now.getMonth()+1)*100+now.getDate();
