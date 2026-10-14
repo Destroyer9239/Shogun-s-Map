@@ -1,5 +1,46 @@
-import {chromium} from '@playwright/test';import AxeBuilder from '@axe-core/playwright';import fs from 'node:fs';
-const b=await chromium.launch();const c=await b.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});const p=await c.newPage();await p.goto('http://127.0.0.1:5173');await p.locator('#begin').click();let reports=[];
-for(const view of ['game','settings','tutorial']){if(view==='settings')await p.locator('#scene-button').click();if(view==='tutorial'){await p.keyboard.press('Escape');await p.locator('#help').click();}const r=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();reports.push({view,violations:r.violations.map(v=>({id:v.id,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});}
-fs.writeFileSync('test-results/accessibility.json',JSON.stringify(reports,null,2));console.log(JSON.stringify(reports,null,2));await b.close();
-
+import { chromium } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { startTestServer } from './lib/test-server.mjs';
+const server = await startTestServer();
+const browser = await chromium.launch();
+const reports = [];
+try {
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: 'reduce',
+  });
+  const page = await context.newPage();
+  await page.goto(server.url);
+  for (const view of ['tutorial', 'game', 'settings', 'mobile']) {
+    if (view === 'game') await page.locator('#begin').click();
+    if (view === 'settings') await page.locator('#scene-button').click();
+    if (view === 'mobile') {
+      await page.keyboard.press('Escape');
+      await page.setViewportSize({ width: 390, height: 844 });
+    }
+    const result = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+      .analyze();
+    reports.push({
+      view,
+      violations: result.violations.map(({ id, description, nodes }) => ({
+        id,
+        description,
+        nodes: nodes.map(({ target, failureSummary }) => ({ target, failureSummary })),
+      })),
+    });
+  }
+  console.log(JSON.stringify(reports, null, 2));
+  assert.equal(
+    reports.reduce((sum, report) => sum + report.violations.length, 0),
+    0,
+    'Accessibility violations found',
+  );
+} finally {
+  fs.mkdirSync('test-results', { recursive: true });
+  fs.writeFileSync('test-results/accessibility.json', JSON.stringify(reports, null, 2));
+  await browser.close();
+  await server.close();
+}

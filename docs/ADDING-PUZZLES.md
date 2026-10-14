@@ -1,6 +1,6 @@
 # Adding researched journeys
 
-Puzzle content lives in `src/puzzles.js`. Rendering and date selection are separate. No AI service is called by the game.
+Puzzle content lives in `src/data/puzzles.js`. Rendering and date selection are separate. No AI service is called by the game.
 
 Each record has this shape:
 

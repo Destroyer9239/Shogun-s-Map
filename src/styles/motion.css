@@ -1,0 +1,111 @@
+/* Motion styles */
+@keyframes landscape-breathe {
+  from {
+    transform: scale(1.005) rotate(-0.08deg);
+  }
+  to {
+    transform: scale(1.02) rotate(0.08deg);
+  }
+}
+@keyframes mist {
+  from {
+    transform: translateX(-4%);
+  }
+  to {
+    transform: translateX(5%);
+  }
+}
+@keyframes fall {
+  0% {
+    transform: translate(0, -5vh) rotate(0);
+  }
+  100% {
+    transform: translate(var(--drift), 115vh) rotate(380deg);
+  }
+}
+@keyframes approach {
+  from {
+    transform: translateY(30px) scale(0.96);
+    opacity: 0.3;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes scene-approach {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: scale(1.005);
+  }
+}
+@keyframes unroll {
+  from {
+    opacity: 0.2;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes banner-drop {
+  from {
+    transform: translateY(-25px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes flag-wave {
+  from {
+    transform: skewY(-2deg) scaleX(0.92);
+  }
+  to {
+    transform: skewY(4deg) scaleX(1);
+  }
+}
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.6) rotate(-20deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.93) rotate(-9deg);
+  }
+  100% {
+    transform: scale(1) rotate(-9deg);
+  }
+}
+.reduce-motion *,
+.reduce-motion *:before,
+.reduce-motion *:after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+.reduce-motion #particles,
+.reduce-motion #skip-intro {
+  display: none;
+}
+.reduce-motion .opening main {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  #particles,
+  #skip-intro {
+    display: none;
+  }
+}

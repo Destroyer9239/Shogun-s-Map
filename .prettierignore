@@ -1,0 +1,8 @@
+node_modules/
+dist/
+test-results/
+assets/
+public/assets/
+src/data/*.json
+docs/map-audit.json
+package-lock.json

@@ -1,0 +1,347 @@
+/* Clues styles */
+.clue-scroll {
+  position: relative;
+  filter: drop-shadow(0 17px 18px #10191052);
+  margin-top: -5px;
+}
+.scroll-content {
+  background: linear-gradient(90deg, #dfd2af, #f5edd7 6%, #f5edd9 91%, #dfd2b2);
+  padding: 26px 25px 18px;
+  min-height: 535px;
+}
+.scroll-cap {
+  height: 9px;
+  position: relative;
+  margin: 0 -8px;
+  background: linear-gradient(#695739, #d9c394 27%, #f5e4bc 44%, #ac9060 70%, #6f5c3c);
+  border-radius: 3px;
+  box-shadow: 0 3px 4px #55482d40;
+}
+.scroll-cap:before,
+.scroll-cap:after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  top: -1px;
+  bottom: -1px;
+  left: -4px;
+  border-radius: 2px;
+  background: #655339;
+}
+.scroll-cap:after {
+  left: auto;
+  right: -4px;
+}
+.scroll-cap.bottom {
+  height: 10px;
+}
+.clue-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  color: #7c745f;
+}
+.tiny-seal {
+  display: inline-flex;
+  border: 1px solid #a2514280;
+  color: #914239;
+  width: 25px;
+  height: 27px;
+  align-items: center;
+  justify-content: center;
+  font-family: serif;
+  font-size: 17px;
+  transform: rotate(5deg);
+}
+.clue-scroll h2 {
+  font-size: 28px;
+  line-height: 1.18;
+  letter-spacing: -0.45px;
+  max-width: 240px;
+}
+.intro {
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.65;
+  color: #7b7864;
+  margin-top: 12px;
+}
+.clue-counter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  margin-bottom: 14px;
+  color: var(--red);
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  font-weight: 600;
+}
+#clue-dots {
+  display: flex;
+  gap: 1px;
+}
+#clue-dots button {
+  width: 18px;
+  height: 23px;
+  position: relative;
+  padding: 0;
+}
+#clue-dots button:after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 6px;
+  width: 5px;
+  height: 5px;
+  border: 1px solid #8a7759;
+  border-radius: 50%;
+}
+#clue-dots .active:after {
+  background: var(--red);
+  border-color: var(--red);
+}
+#clue-dots button:disabled {
+  opacity: 0.28;
+}
+#clue-text {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.5;
+  min-height: 110px;
+  color: #3f4436;
+}
+.guess-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 12px;
+  font-size: 10px;
+  color: #6c6e5b;
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+}
+#banner-count {
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: #a28e65;
+}
+#banner-count .used {
+  color: #9f9986;
+}
+#guess-history {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+#guess-history:empty {
+  display: none;
+}
+#guess-history li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  line-height: 1.3;
+  padding: 8px 0;
+  border-bottom: 1px solid #83765621;
+}
+.guess-number {
+  font-family: var(--serif);
+  font-size: 11px;
+  color: #a28e65;
+}
+.guess-direction {
+  margin-left: auto;
+  font-size: 10px;
+  color: #687453;
+  white-space: nowrap;
+}
+.guess-direction > span:first-child {
+  font-size: 16px;
+  margin-right: 3px;
+}
+#selection-controls > label,
+#share-fallback label {
+  font-size: 10px;
+  color: #6f6e5b;
+  display: block;
+  margin-bottom: 8px;
+}
+select {
+  appearance: auto;
+  border: 1px solid #9b8b644d;
+  background: #f5ecd04d;
+  color: #454636;
+  width: 100%;
+  padding: 11px 10px;
+  border-radius: 2px;
+  font-size: 13px;
+  min-height: 42px;
+}
+#selection-hint {
+  font-size: 10px;
+  color: #767260;
+  margin: 8px 0 15px;
+  min-height: 13px;
+  line-height: 1.5;
+}
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 17px;
+  background: var(--red);
+  color: #fff0db;
+  border: 1px solid #733026;
+  border-radius: 2px;
+  font-family: var(--serif);
+  font-size: 16px;
+  box-shadow:
+    inset 0 1px #b77d5140,
+    0 3px 6px #4c25171c;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.primary:not(:disabled):hover {
+  background: #a44939;
+  transform: translateY(-1px);
+}
+.primary:disabled {
+  opacity: 1;
+  background: #c4b799;
+  border-color: #b9aa88;
+  color: #f7efda;
+}
+.primary > span {
+  font-size: 20px;
+}
+#feedback {
+  font-size: 11px;
+  line-height: 1.55;
+  color: #713b2e;
+  margin-top: 12px;
+  min-height: 0;
+}
+#feedback:empty {
+  display: none;
+}
+#save-status {
+  text-align: center;
+  font-size: 8px;
+  letter-spacing: 0.3px;
+  color: #837c67;
+  margin-top: 15px;
+}
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 22px 0 0;
+  gap: 15px;
+  color: #eadfc4;
+  text-shadow: 0 1px 6px #221f15;
+  font-size: 9px;
+  letter-spacing: 0.4px;
+}
+footer button {
+  font-size: 10px;
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.scene-dot {
+  width: 5px;
+  height: 5px;
+  background: #dbd1a6;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ffffb95c;
+}
+footer > span {
+  color: #d9cdb2;
+}
+#sources-footer {
+  border-bottom: 1px solid #e8d8b644;
+  padding-bottom: 3px;
+}
+.result-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 10px 0 13px;
+}
+.result-heading h3 {
+  font-size: 30px;
+  margin: 5px 0;
+}
+.result-heading .eyebrow {
+  font-size: 8px;
+  letter-spacing: 1.2px;
+}
+.result-heading p {
+  font-size: 11px;
+  color: #686954;
+}
+.victory-seal {
+  flex-shrink: 0;
+  border: 3px double #98473b;
+  color: #98473b;
+  transform: rotate(-9deg);
+  padding: 6px 10px;
+  font-size: 21px;
+  line-height: 1.05;
+  font-family: serif;
+}
+.explanation {
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+.result-heading + .explanation {
+  color: #565a48;
+}
+#result .primary {
+  margin-top: 20px;
+}
+.share-note {
+  font-size: 9px;
+  line-height: 1.5;
+  text-align: center;
+  color: #7d7963;
+  margin-top: 9px;
+}
+#share-fallback {
+  margin-top: 15px;
+}
+textarea {
+  width: 100%;
+  min-height: 115px;
+  background: #faf0d8;
+  border: 1px solid #aca078;
+  color: #3b4533;
+  padding: 8px;
+  font-size: 12px;
+}
+#practice-controls {
+  padding-bottom: 18px;
+  margin-bottom: 17px;
+  border-bottom: 1px solid var(--line);
+}
+#practice-controls label {
+  font-size: 10px;
+  display: block;
+  margin-bottom: 7px;
+}
+#practice-controls select {
+  font-size: 12px;
+}
+#restart-practice {
+  font-size: 10px;
+  margin-top: 8px;
+}

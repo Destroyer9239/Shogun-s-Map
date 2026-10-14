@@ -1,0 +1,142 @@
+/* Dialogs styles */
+dialog {
+  border: 1px solid #c0ad86;
+  border-radius: 4px;
+  background: linear-gradient(110deg, #eee1c1, #faf1dc);
+  color: var(--ink);
+  width: min(535px, calc(100vw - 30px));
+  max-height: 88vh;
+  padding: 36px 38px;
+  box-shadow: 0 25px 100px #0c15185c;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #13251e80;
+  backdrop-filter: blur(5px);
+}
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  font-size: 25px;
+  color: #766d56;
+}
+dialog h2 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 12px 0 18px;
+}
+dialog h3 {
+  font-size: 20px;
+  margin: 24px 0 10px;
+}
+dialog p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #60624f;
+  margin-bottom: 16px;
+}
+dialog .eyebrow {
+  color: var(--red);
+}
+dialog .note {
+  font-size: 11px;
+  color: #77745e;
+  line-height: 1.6;
+}
+dialog .primary {
+  margin: 22px 0 4px;
+}
+.tutorial-steps {
+  list-style: none;
+  counter-reset: steps;
+  padding: 0;
+  margin: 22px 0;
+}
+.tutorial-steps li {
+  position: relative;
+  counter-increment: steps;
+  padding: 0 0 18px 35px;
+}
+.tutorial-steps li:before {
+  content: counter(steps, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 10px;
+  color: var(--red);
+  letter-spacing: 1px;
+}
+.tutorial-steps b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 17px;
+  display: block;
+  margin-bottom: 6px;
+}
+.tutorial-steps span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #6c6d59;
+}
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 15px;
+  margin: 25px 0;
+}
+.settings-grid label {
+  font-size: 11px;
+  color: #666953;
+}
+.settings-grid select {
+  margin-top: 8px;
+  font-size: 11px;
+}
+.source-list {
+  padding-left: 15px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.source-list li {
+  margin: 8px 0;
+}
+.source-list a {
+  color: #804435;
+  text-underline-offset: 3px;
+}
+.skip-intro {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  padding: 10px 16px;
+  color: #f6e6c2;
+  background: #25362ad9;
+  border: 1px solid #efe5c34d;
+  z-index: 10;
+  border-radius: 20px;
+}
+.opening main {
+  animation: approach 2s cubic-bezier(0.15, 0.55, 0.3, 1) both;
+}
+.opening #landscape {
+  animation: scene-approach 2s ease-out both;
+}
+.unroll {
+  animation: unroll 0.45s ease-out;
+}
+.banner-drop {
+  animation: banner-drop 0.5s cubic-bezier(0.2, 0.8, 0.4, 1);
+}
+.banner-cloth {
+  transform-origin: 0 -20px;
+  animation: flag-wave 3s ease-in-out infinite alternate;
+}
+.stamp {
+  animation: stamp 0.6s ease-out;
+}
