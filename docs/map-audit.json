@@ -727,6 +727,188 @@
         "dewa"
       ],
       "near": 340
+    },
+    {
+      "provinces": [
+        "dewa",
+        "echigo"
+      ],
+      "near": 96
+    },
+    {
+      "provinces": [
+        "echigo",
+        "shinano"
+      ],
+      "near": 105
+    },
+    {
+      "provinces": [
+        "noto",
+        "kaga"
+      ],
+      "near": 10
+    },
+    {
+      "provinces": [
+        "noto",
+        "etchu"
+      ],
+      "near": 17
+    },
+    {
+      "provinces": [
+        "kaga",
+        "echizen"
+      ],
+      "near": 46
+    },
+    {
+      "provinces": [
+        "kaga",
+        "etchu"
+      ],
+      "near": 60
+    },
+    {
+      "provinces": [
+        "hida",
+        "etchu"
+      ],
+      "near": 74
+    },
+    {
+      "provinces": [
+        "hida",
+        "mino"
+      ],
+      "near": 84
+    },
+    {
+      "provinces": [
+        "hida",
+        "shinano"
+      ],
+      "near": 74
+    },
+    {
+      "provinces": [
+        "mino",
+        "omi"
+      ],
+      "near": 53
+    },
+    {
+      "provinces": [
+        "mino",
+        "owari"
+      ],
+      "near": 69
+    },
+    {
+      "provinces": [
+        "harima",
+        "bizen"
+      ],
+      "near": 20
+    },
+    {
+      "provinces": [
+        "harima",
+        "tajima"
+      ],
+      "near": 39
+    },
+    {
+      "provinces": [
+        "bitchu",
+        "bizen"
+      ],
+      "near": 41
+    },
+    {
+      "provinces": [
+        "bitchu",
+        "bingo"
+      ],
+      "near": 58
+    },
+    {
+      "provinces": [
+        "bingo",
+        "aki"
+      ],
+      "near": 60
+    },
+    {
+      "provinces": [
+        "suo",
+        "aki"
+      ],
+      "near": 22
+    },
+    {
+      "provinces": [
+        "suo",
+        "nagato"
+      ],
+      "near": 40
+    },
+    {
+      "provinces": [
+        "iwami",
+        "izumo"
+      ],
+      "near": 33
+    },
+    {
+      "provinces": [
+        "iwami",
+        "aki"
+      ],
+      "near": 79
+    },
+    {
+      "provinces": [
+        "iyo",
+        "tosa"
+      ],
+      "near": 138
+    },
+    {
+      "provinces": [
+        "iyo",
+        "sanuki"
+      ],
+      "near": 14
+    },
+    {
+      "provinces": [
+        "tosa",
+        "awa-shikoku"
+      ],
+      "near": 70
+    },
+    {
+      "provinces": [
+        "higo",
+        "satsuma"
+      ],
+      "near": 34
+    },
+    {
+      "provinces": [
+        "higo",
+        "hyuga"
+      ],
+      "near": 102
+    },
+    {
+      "provinces": [
+        "satsuma",
+        "osumi"
+      ],
+      "near": 39
     }
   ]
 }

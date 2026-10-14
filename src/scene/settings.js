@@ -1,12 +1,11 @@
+// Lighting is no longer a preference: it always follows the computer's clock.
 export const DEFAULT_SETTINGS = Object.freeze({
   season: 'auto',
-  time: 'auto',
   motion: 'system',
   quality: 'auto',
 });
 const OPTIONS = {
   season: ['auto', 'spring', 'summer', 'autumn', 'winter'],
-  time: ['auto', 'morning', 'afternoon', 'evening', 'night'],
   motion: ['system', 'reduce'],
   quality: ['auto', 'full', 'light'],
 };

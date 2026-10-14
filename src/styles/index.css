@@ -5,3 +5,5 @@
 @import './dialogs.css';
 @import './motion.css';
 @import './responsive.css';
+/* The photographic-table layer overrides the base styles and must load last. */
+@import './table.css';

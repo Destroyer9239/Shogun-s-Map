@@ -247,3 +247,243 @@ Clue progression:
 Historical references:
 
 - [UNESCO · Hiraizumi](https://whc.unesco.org/en/list/1277/)
+
+## 16. Dewa — Along the northern sea
+
+Dewa occupies the Sea of Japan side of northern Honshū on this map. Its long coastal shape contrasts with Mutsu to the east. Both are shown undivided, as appropriate to this medieval geography exercise.
+
+Clue progression:
+
+1. Travel to northern Honshū, far beyond the capital region.
+2. Your destination has a long coast on the Sea of Japan.
+3. The vast province of Mutsu lies to its east.
+4. Look for the tall northern province on the opposite coast from the Pacific.
+5. Choose Dewa, west of Mutsu in northern Honshū.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)
+
+## 17. Echigo — A ribbon beside the sea
+
+Echigo stretches along the Sea of Japan side of Honshū. The island of Sado provides a useful offshore landmark, while the long mainland outline helps distinguish Echigo from smaller coastal provinces.
+
+Clue progression:
+
+1. Seek a province on the Sea of Japan coast of Honshū.
+2. It is southwest of Dewa, but northeast of the capital region.
+3. Its long shape follows the coast beside the northern central mountains.
+4. The island province of Sado lies offshore from this stretch of coast.
+5. Choose Echigo, the long coastal province southeast of Sado.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)
+
+## 18. Noto — A finger into the sea
+
+Noto is recognizable from the shape of its peninsula. Its projection into the Sea of Japan is visible without knowing any temple, battle or city. Use the compass: north points toward the upper right on this rotated map.
+
+Clue progression:
+
+1. Look on the Sea of Japan side of central Honshū.
+2. This province projects out into the water.
+3. It is a peninsula rather than a separate island.
+4. Kaga is toward its southwest and Etchū toward its southeast.
+5. Choose Noto, the hooked peninsula reaching north into the sea.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)
+
+## 19. Kaga — At the peninsula’s foot
+
+Kaga is a coastal province near the base of the Noto Peninsula. Tracing the Sea of Japan shoreline from Echizen toward Noto provides a way to find it. The clue concerns provincial geography rather than later political domains.
+
+Clue progression:
+
+1. Seek a coastal province on central Honshū.
+2. Its shoreline faces the Sea of Japan.
+3. Look southwest of the projecting Noto Peninsula.
+4. Echizen is toward its southwest; Etchū is farther northeast.
+5. Choose Kaga, along the coast below Noto.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)
+
+## 20. Hida — Among the highlands
+
+Hida is one of the inland provinces in central Honshū. Its position between Etchū, Mino and Shinano is the key to this puzzle. The miniature hills on the game map are decorative and do not measure elevation.
+
+Clue progression:
+
+1. Your destination is inland on Honshū.
+2. Look west of the large province of Shinano.
+3. The coastal province of Etchū lies to its north.
+4. Mino lies to its south. The answer has no coastline.
+5. Choose Hida, the inland province between Etchū and Mino.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)
+
+## 21. Mino — The country beyond the lake
+
+Mino sits inland in central Honshū, east of the Lake Biwa region. Its size and position below Hida help separate it from the smaller provinces nearer the capital. These clues can be solved entirely from the map.
+
+Clue progression:
+
+1. Find a landlocked province on central Honshū.
+2. It lies east of the province surrounding Lake Biwa.
+3. Look south of Hida, away from the Sea of Japan coast.
+4. Ōmi is toward its west and Owari toward its south.
+5. Choose Mino, the broad inland province south of Hida.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)
+
+## 22. Harima — Westward along the shore
+
+Harima lies on the Honshū side of the Inland Sea, west of the capital region. Follow the coast east from Bizen to find its broad outline. This is a geographical province, not a claim about who controlled it in 1450.
+
+Clue progression:
+
+1. Look west of the capital region on Honshū.
+2. The province has a southern coast facing the Inland Sea.
+3. Bizen lies to its west.
+4. It is the broad coastal province east of Bizen and south of Tajima.
+5. Choose Harima, on the northern shore of the Inland Sea.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)
+
+## 23. Bitchū — The middle coastal country
+
+Bitchū lies between Bingo and Bizen in western Honshū. Following the neighboring labels along this part of the Inland Sea coast is enough to solve the puzzle. Macrons in the names mark long vowels.
+
+Clue progression:
+
+1. Travel to western Honshū, facing toward Shikoku.
+2. Look on the Inland Sea side rather than the Sea of Japan side.
+3. Bizen lies to the east of your destination.
+4. Bingo lies to its west. Find the province between the two.
+5. Choose Bitchū, between Bingo and Bizen.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)
+
+## 24. Bingo — One shore farther west
+
+Bingo is found along the Inland Sea between Aki and Bitchū. The coastline and the order of the province labels provide the evidence for this journey. Offshore water separates this shore from Shikoku.
+
+Clue progression:
+
+1. Your destination lies in western Honshū.
+2. It has a coast along the Inland Sea.
+3. Look east of Aki, the province associated with Itsukushima.
+4. Bitchū lies to its east; the answer is between Aki and Bitchū.
+5. Choose Bingo, on the coast east of Aki.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)
+
+## 25. Suō — Near Honshū’s western end
+
+Suō lies near the western end of Honshū, on the Inland Sea side. Its position relative to Aki and Nagato distinguishes it from the provinces farther along the northern coast. The game uses the romanization Suō.
+
+Clue progression:
+
+1. Look near the western end of Honshū.
+2. The province faces the Inland Sea to the south.
+3. It lies west of Aki.
+4. Nagato is farther toward Honshū’s western tip.
+5. Choose Suō, west of Aki and beside Nagato.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)
+
+## 26. Iwami — The other side of Honshū
+
+Iwami occupies part of western Honshū’s Sea of Japan coast. Comparing the island’s two coastlines helps here: Aki faces the Inland Sea, while Iwami lies on the northern side. Follow Izumo southwest to find it.
+
+Clue progression:
+
+1. Seek a province in western Honshū.
+2. Its coast faces the Sea of Japan.
+3. Izumo lies to its northeast.
+4. Look north of Aki, across the island from the Inland Sea.
+5. Choose Iwami, along the coast southwest of Izumo.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)
+
+## 27. Iyo — Shikoku’s western reach
+
+Iyo occupies the western and northwestern part of Shikoku on this map. Its long outline and position toward Kyūshū distinguish it from Sanuki, Awa and Tosa, the island’s other three provinces.
+
+Clue progression:
+
+1. Leave Honshū and travel to Shikoku.
+2. Your destination occupies much of the island’s western side.
+3. It reaches toward Kyūshū across the water.
+4. Tosa lies toward its south, while small Sanuki is farther northeast.
+5. Choose Iyo, along western and northwestern Shikoku.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)
+
+## 28. Tosa — Facing the open ocean
+
+Tosa is the large southern province of Shikoku. Its Pacific coastline contrasts with Sanuki’s position on the Inland Sea. Identifying which side of the island faces open water is the main observation in this journey.
+
+Clue progression:
+
+1. The answer is one of Shikoku’s four provinces.
+2. Look for a long coastline facing the Pacific Ocean.
+3. Your destination covers much of the island’s southern side.
+4. Iyo lies toward its northwest and Awa toward its east.
+5. Choose Tosa, the broad province along southern Shikoku.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)
+
+## 29. Higo — A coast on the western island
+
+Higo occupies part of western Kyūshū. Satsuma to the south and Hyūga toward the east make useful reference points. The puzzle uses the arrangement of provinces rather than modern prefecture boundaries.
+
+Clue progression:
+
+1. Travel to Kyūshū, the southwestern main island.
+2. Your destination is on the western side of that island.
+3. It is north of Satsuma.
+4. Hyūga lies toward its east, across the island’s interior.
+5. Choose Higo, the large western province above Satsuma.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)
+
+## 30. Satsuma — The last southern banner
+
+Satsuma lies in southwestern Kyūshū, with Ōsumi toward its east. It is a useful starting point for reading the whole map: the capital region lies far to its northeast. This completes the collection’s thirty distinct destinations.
+
+Clue progression:
+
+1. Seek a province on Kyūshū.
+2. Follow the island toward its southern end.
+3. Your destination lies on the western side of that southern region.
+4. Higo is to its north; Ōsumi lies toward its east.
+5. Choose Satsuma, in southwestern Kyūshū.
+
+Historical references:
+
+- [Ash Crow · Labeled historical province map](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan_with_names.svg)

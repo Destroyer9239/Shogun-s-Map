@@ -1,14 +1,27 @@
 import { $, escapeHtml as esc } from '../utils/dom.js';
 import { provincesById as byId } from '../data/provinces.js';
+import { eraById } from '../data/eras.js';
 import { DEFAULT_SETTINGS } from '../scene/settings.js';
+import { tracks } from '../scene/audio.js';
+import { showTutorial as runTutorial } from './tutorial.js';
 
-export function createDialogs({ storage, settings, onSceneChange, getGame, puzzles }) {
+export function createDialogs({
+  storage,
+  settings,
+  sound,
+  onSceneChange,
+  onEndIntro,
+  onReplayIntro,
+  getGame,
+}) {
   const modal = $('#modal');
+  const soundOptions = { music: true, effects: true, volume: 0.32 };
   let previousFocus;
+  // The tutorial redraws itself into an already-open dialog between steps.
   function openModal(html) {
-    previousFocus = document.activeElement;
+    if (!modal.open) previousFocus = document.activeElement;
     $('#modal-content').innerHTML = html;
-    modal.showModal();
+    if (!modal.open) modal.showModal();
   }
   function closeModal() {
     modal.close();
@@ -23,69 +36,20 @@ export function createDialogs({ storage, settings, onSceneChange, getGame, puzzl
     }
   });
   function showTutorial() {
-    openModal(
-      /* HTML */ `<span class="eyebrow">WELCOME, TRAVELER</span>
-        <h2 id="modal-title">A small mystery.<br />A whole world to explore.</h2>
-        <p>
-          You have five banners to find a province in Japan, circa 1450. There is no clock to race.
-        </p>
-        <ol class="tutorial-steps">
-          <li>
-            <b>Read the landscape.</b
-            ><span>Each clue narrows your search. New clues appear after a wrong guess.</span>
-          </li>
-          <li>
-            <b>Explore without spending a guess.</b
-            ><span
-              >Select any province on the map or in the list. Zoom with + and −; drag to pan.</span
-            >
-          </li>
-          <li>
-            <b>Place your banner.</b
-            ><span
-              >Only “Place banner” spends a guess. A wrong banner points you toward the
-              answer.</span
-            >
-          </li>
-        </ol>
-        <p class="note">
-          Arrows use compass directions between province centers. The map is rotated; follow its
-          north arrow. Keyboard: Tab to inspect, Enter to select, then Tab to Place banner.
-        </p>
-        <button class="primary" id="begin">
-          Unfold the map <span aria-hidden="true">→</span>
-        </button>`,
-    );
-    $('#begin').onclick = () => {
-      storage.write('shogun:tutorial', 'seen');
-      closeModal();
-    };
+    runTutorial(openModal, closeModal, () => storage.write('shogun:tutorial', 'table-v2'));
   }
   function showSettings() {
     openModal(
-      /* HTML */ `<span class="eyebrow">YOUR QUIET CORNER</span>
-        <h2 id="modal-title">Change the light.</h2>
-        <p>
-          A garden inspired by Kyoto’s foothills. Choose a season, or let the scene follow your
-          local calendar and clock.
-        </p>
-        <button class="primary" id="spring-sunrise">✿ Demonstrate Spring Sunrise</button>
+      /* HTML */ `<span class="eyebrow">PREFERENCES</span>
+        <h2 id="modal-title">Scene &amp; sound</h2>
         <div class="settings-grid">
           <label
             >Season<select id="season-setting">
-              <option value="auto">Automatic · local calendar</option>
+              <option value="auto">Follow the seasons</option>
               <option value="spring">Spring · cherry blossoms</option>
               <option value="summer">Summer · green foliage</option>
-              <option value="autumn">Autumn · red & gold</option>
-              <option value="winter">Winter · frost & snow</option>
-            </select></label
-          ><label
-            >Light<select id="time-setting">
-              <option value="auto">Automatic · local time</option>
-              <option value="morning">Morning · sunrise</option>
-              <option value="afternoon">Afternoon</option>
-              <option value="evening">Evening</option>
-              <option value="night">Night</option>
+              <option value="autumn">Autumn · red &amp; gold</option>
+              <option value="winter">Winter · frost &amp; snow</option>
             </select></label
           ><label
             >Motion<select id="motion-setting">
@@ -93,108 +57,160 @@ export function createDialogs({ storage, settings, onSceneChange, getGame, puzzl
               <option value="reduce">Reduced motion</option>
             </select></label
           ><label
-            >Scenery quality<select id="quality-setting">
+            >Landscape detail<select id="quality-setting">
               <option value="auto">Automatic</option>
               <option value="full">Full image</option>
               <option value="light">Lightweight</option>
             </select></label
           >
         </div>
+        <div class="sound-settings">
+          <label><input type="checkbox" id="music-setting" checked /> Quiet music</label
+          ><label><input type="checkbox" id="effects-setting" checked /> Marker sounds</label>
+          <label for="volume-setting">Volume</label
+          ><input id="volume-setting" type="range" min="0" max="100" value="32" />
+        </div>
+        <div class="playlist">
+          <span id="now-playing" role="status">${esc(sound.track.title)}</span
+          ><button id="next-track" class="text-button" aria-label="Next music track">
+            Next track →
+          </button>
+        </div>
+        <details class="music-credits">
+          <summary>Recording credits</summary>
+          <p>
+            Two instrumental pieces rotate automatically. Koto, flute and strings accompany the
+            journey. Contemporary compositions; unmodified recordings.
+          </p>
+          ${tracks
+            .map(
+              (track) =>
+                /* HTML */ `<p>
+                  <a href="${track.source}" target="_blank" rel="noopener">${track.title}</a> —
+                  ${track.author} ·
+                  <a href="${track.licenseUrl}" target="_blank" rel="noopener">${track.license}</a>.
+                  Unmodified recording.
+                </p>`,
+            )
+            .join('')}
+        </details>
+        <button id="replay-opening" class="text-button">Replay the arrival at the table ↗</button>
         <p class="note">
-          Illustrative Kyoto bloom window: March 25–April 10. Green foliage: April 11–September;
-          autumn: October–November; bare branches: December–March 24. Actual bloom and snow vary.
-          Light changes are artistic color treatments, not astronomical simulation.
+          Use Listen to invite music into the garden. Reduced motion keeps the scene still.
         </p>`,
     );
-    for (const k of Object.keys(DEFAULT_SETTINGS)) {
-      $(`#${k}-setting`).value = settings[k];
-      $(`#${k}-setting`).onchange = (e) => {
-        settings[k] = e.target.value;
+    for (const key of Object.keys(DEFAULT_SETTINGS)) {
+      $(`#${key}-setting`).value = settings[key];
+      $(`#${key}-setting`).onchange = (e) => {
+        settings[key] = e.target.value;
         storage.write('shogun:settings', JSON.stringify(settings));
         onSceneChange();
+        if (key === 'motion' && settings.motion === 'reduce') onEndIntro();
       };
     }
-    $('#spring-sunrise').onclick = () => {
-      settings.season = 'spring';
-      settings.time = 'morning';
-      storage.write('shogun:settings', JSON.stringify(settings));
-      onSceneChange();
+    for (const key of ['music', 'effects']) {
+      $(`#${key}-setting`).checked = soundOptions[key];
+      $(`#${key}-setting`).onchange = (e) => {
+        soundOptions[key] = e.target.checked;
+        sound.configure(soundOptions);
+      };
+    }
+    $('#volume-setting').value = String(soundOptions.volume * 100);
+    $('#volume-setting').oninput = (e) => {
+      soundOptions.volume = Number(e.target.value) / 100;
+      sound.configure(soundOptions);
+    };
+    $('#next-track').onclick = () => sound.next();
+    $('#replay-opening').onclick = () => {
       closeModal();
+      onReplayIntro();
     };
   }
   function showSources() {
-    const { state, puzzle } = getGame();
+    const { state, puzzle, eraId } = getGame();
+    const era = eraById[eraId];
     openModal(
-      /* HTML */ `<span class="eyebrow">THE HISTORIAN’S NOTEBOOK</span>
-        <h2 id="modal-title">Places, not prefectures.</h2>
-        <p>
-          Our setting is <b>circa 1450, in the Muromachi period</b>: before the Ōnin War and the
-          later unification campaigns. Provinces are enduring geographical divisions, not a picture
-          of clan control.
-        </p>
+      /* HTML */ `<span class="eyebrow">FIELD NOTES</span>
+        <h2 id="modal-title">${era.name} · ${era.year}</h2>
+        <p>${era.description}</p>
         <h3>
-          ${state.status === 'playing' ? 'Your puzzle’s sources' : 'The story of ' + esc(byId[puzzle.answer].name)}
+          ${state.status === 'playing' ? 'A story yet to be found' : esc(byId[puzzle.answer].name)}
         </h3>
         ${
           state.status === 'playing'
-            ? '<p>The explanation and its source links unlock at the end of the journey, to keep the answer a mystery.</p>'
+            ? '<p>The explanation and source links unlock at the end of the journey.</p>'
             : /* HTML */ `<p>${esc(puzzle.explanation)}</p>
                 <ul class="source-list">
                   ${puzzle.sources.map((s) => /* HTML */ `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a></li>`).join('')}
                 </ul>`
         }
-        <h3>A carefully simplified map</h3>
+        <h3>About the map</h3>
         <p>
-          The boundaries come from Ash Crow’s historical province map, based on work by 百楽兎,
-          licensed CC BY 2.5. Labels were checked against a second labeled map, with central and
-          western positions compared against a historical map hosted by the University of South
-          Florida. Coastlines are simplified and are not a cadastral reconstruction of a particular
-          year. Mutsu and Dewa remain undivided; Ezo and Ryūkyū are outside the playable map.
+          A playable interpretation of an ink-and-wash province map. The ${era.name} collection
+          pairs geographical journeys with stories appropriate to ${era.year}. The provincial
+          outline remains shared across the five ages; it does not show changing clan control or
+          claim exact boundaries for every year.
         </p>
         <p>
-          Raised shading and miniature hills are decorative, not measured elevation. Generic banners
-          and the red discovery seal are original game symbols, not authenticated clan emblems. The
-          garden is imaginative scenery.
+          Paper, ink and wooden markers evoke historical materials. The markers are original game
+          pieces, not replicas of documented map pins. Readable coastlines and province selection
+          take priority over reproducing a particular surviving manuscript.
         </p>
         <ul class="source-list">
+          <li>
+            <a target="_blank" rel="noopener" href="${era.source}">The ${era.name} setting ↗</a>
+          </li>
           <li>
             <a
               target="_blank"
               rel="noopener"
               href="https://commons.wikimedia.org/wiki/File:Provinces_of_Japan.svg"
-              >Map · Ash Crow / 百楽兎 ↗</a
+              >Cartography · Ash Crow, based on 百楽兎 ↗</a
             >
           </li>
           <li>
             <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/2.5/"
-              >Map license · CC BY 2.5 ↗</a
-            >
-          </li>
-          <li>
-            <a target="_blank" rel="noopener" href="https://maproom.org/00/05/present.php?m=0001"
-              >Murdoch–Yamagata · Historical province atlas ↗</a
+              >Map attribution · CC BY 2.5 ↗</a
             >
           </li>
           <li>
             <a
               target="_blank"
               rel="noopener"
-              href="https://www.metmuseum.org/essays/muromachi-period-1392-1573"
-              >The Met · Muromachi period ↗</a
+              href="https://blogs.loc.gov/loc/2023/08/the-scenic-route-the-librarys-117-foot-map-from-17th-century-japan/"
+              >Historical ink-map reference · Library of Congress ↗</a
             >
           </li>
         </ul>
-        <h3>The daily calendar</h3>
+        <h3>Roads and voyages</h3>
         <p>
-          Everyone receives the same puzzle on the same Japan Standard Time date. Our
-          ${puzzles.length} researched journeys repeat in order every ${puzzles.length} days,
-          beginning September 18, 2026. There are no generated daily clues. Practice progress is
-          separate and lasts for this tab’s session.
+          Close zoom reveals simplified travel corridors for the chosen age. They follow
+          province-level geography, not surveyed road alignments. Sailing, port trading and
+          packhorse scenes are decorative. Sengoku overlaps late Muromachi; dates mark a
+          conventional span.
         </p>
-        <p class="note">
-          Scenery: original AI-generated images with layered mist, drift, and light effects. Source
-          images are 1672 × 941, not native 4K. No video generation was available. Full research
-          notes, credits, and classroom instructions are included in the project’s docs folder.
+        <ul class="source-list">
+          <li>
+            <a
+              href="https://www.japan.travel/en/my/story/nakasendo-trail-train-guide/"
+              target="_blank"
+              rel="noopener"
+              >Edo roads · JNTO</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.rekihaku.ac.jp/assets/upload/book_kenkyu_202402_houkoku_245_pdf_en_245002.pdf"
+              target="_blank"
+              rel="noopener"
+              >Medieval Tōkaidō · National Museum of Japanese History</a
+            >
+          </li>
+        </ul>
+        <h3>Returning tomorrow</h3>
+        <p>
+          Each age has thirty journeys, repeating in order. A new daily journey begins at midnight
+          in Japan. Progress is kept separately for each age. Practice is a place to explore freely.
         </p>`,
     );
   }

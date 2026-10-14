@@ -29,8 +29,10 @@ Try solving with only the first three clues and the map. A beginner should be ab
 
 ## Scheduling safely
 
-The current schedule uses `EPOCH = 2026-09-18`, `COLLECTION_VERSION = 1450-v1`, and the array's fixed order. It repeats after 15 days. Before the epoch, positive modulo provides a deterministic backward cycle.
+The current schedule uses `EPOCH = 2026-09-18`, `COLLECTION_VERSION = 1450-v2-30`, and the array's fixed order. It repeats after 30 days. Before the epoch, positive modulo provides a deterministic backward cycle.
 
-**Do not silently reorder or append to a deployed collection.** Modulo changes could alter the answer for an already published date. For a new release, preserve the old collection and route dates to a new version from a declared start date, or make an explicit collection reset by changing both `EPOCH` and `COLLECTION_VERSION` and publishing that policy. The local save key includes the version to avoid interpreting old guesses against a new answer.
+**Do not silently reorder or append to a deployed collection.** Modulo changes could alter the answer for an already published date. For a new release, preserve the old collection and route dates to a new version from a declared start date, or make an explicit collection reset by setting a declared `EPOCH` and changing `COLLECTION_VERSION` and publishing that policy. The local save key includes the version to avoid interpreting old guesses against a new answer.
 
 Update the declared collection size in the content test when intentionally introducing a new collection. Run `npm test`, `npm run test:e2e`, and the production build. Test new puzzles in Practice before changing the daily schedule. Review all source URLs and the explanation at the win and loss screens.
+
+The 30-day edition is an explicit reset under `1450-v2-30`, using the original epoch. Journeys 16–30 focus on observable geography and cite the labeled source map. They do not introduce unsourced medieval landmark claims.

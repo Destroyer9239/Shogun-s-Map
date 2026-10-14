@@ -9,8 +9,8 @@ import { puzzles } from '../src/data/puzzles.js';
 const provinceIds = JSON.parse(
   fs.readFileSync(new URL('../src/data/provinces.json', import.meta.url)),
 ).map((p) => p.id);
-function fixture(blocked = false) {
-  const saved = new Map();
+function fixture(blocked = false, seed = {}) {
+  const saved = new Map(Object.entries(seed));
   let date = new Date('2026-09-18T00:00:00Z');
   const storage = createStorage(() => {
     if (blocked) throw new Error('Storage blocked');
@@ -19,7 +19,7 @@ function fixture(blocked = false) {
       setItem: (key, value) => saved.set(key, value),
     };
   });
-  const session = createSession({ puzzles, provinceIds, storage, now: () => date });
+  const session = createSession({ provinceIds, storage, now: () => date });
   const place = (id) => {
     session.select(id);
     return session.confirm();
@@ -35,12 +35,9 @@ function fixture(blocked = false) {
   };
 }
 test('existing daily saves survive the module migration', () => {
-  const f = fixture();
-  f.saved.set(
-    storageKey('2026-09-18'),
-    JSON.stringify({ guesses: ['satsuma'], status: 'playing' }),
-  );
-  f.session.switchMode('daily');
+  const f = fixture(false, {
+    [storageKey('2026-09-18')]: JSON.stringify({ guesses: ['satsuma'], status: 'playing' }),
+  });
   assert.deepEqual(f.session.current.state.guesses, ['satsuma']);
 });
 test('storage fallback keeps independent dates and practice progress', () => {
@@ -128,4 +125,66 @@ test('invalid saved settings fall back without losing valid preferences', () => 
     season: 'winter',
     motion: 'reduce',
   });
+});
+
+test('a legacy save is adopted only where the date keeps the same destination', () => {
+  // 2026-09-18 is journey 1 in both the old 15-day and new 30-day collections.
+  const carried = fixture(false, {
+    'shogun:1450-v1:2026-09-18': JSON.stringify({ guesses: ['satsuma'], status: 'playing' }),
+  });
+  assert.deepEqual(carried.session.current.state.guesses, ['satsuma']);
+  // 2026-10-03 was journey 1 of 15 but is journey 16 of 30, so its save is ignored.
+  const dropped = fixture(false, {
+    'shogun:1450-v1:2026-10-03': JSON.stringify({ guesses: ['satsuma'], status: 'playing' }),
+  });
+  dropped.setDate('2026-10-03T00:00:00Z');
+  assert.equal(dropped.session.checkDate(), true);
+  assert.equal(dropped.session.current.index, 15);
+  assert.deepEqual(dropped.session.current.state.guesses, []);
+});
+test('a current save always wins over a legacy save for the same date', () => {
+  const f = fixture(false, {
+    [storageKey('2026-09-18')]: JSON.stringify({ guesses: ['higo'], status: 'playing' }),
+    'shogun:1450-v1:2026-09-18': JSON.stringify({ guesses: ['satsuma'], status: 'playing' }),
+  });
+  assert.deepEqual(f.session.current.state.guesses, ['higo']);
+});
+test('each era keeps its own daily progress, practice journey and save key', () => {
+  const f = fixture();
+  f.place('satsuma');
+  assert.equal(f.session.switchEra('edo'), true);
+  assert.equal(f.session.current.eraId, 'edo');
+  assert.deepEqual(f.session.current.state.guesses, []);
+  f.place('higo');
+  f.session.switchMode('practice');
+  f.session.choosePractice(4);
+  assert.equal(f.session.switchEra('muromachi'), true);
+  assert.equal(f.session.current.index, 0, 'each era remembers its own practice journey');
+  f.session.switchMode('daily');
+  assert.deepEqual(f.session.current.state.guesses, ['satsuma']);
+  assert.ok(f.saved.has(storageKey('2026-09-18')));
+  assert.ok(f.saved.has(storageKey('2026-09-18', 'edo')));
+  assert.equal(f.storage.read('shogun:era'), 'muromachi');
+});
+test('an unknown or unchanged era is rejected without disturbing the journey', () => {
+  const f = fixture();
+  assert.equal(f.session.switchEra('showa'), false);
+  assert.equal(f.session.switchEra('muromachi'), false);
+  assert.equal(f.session.current.eraId, 'muromachi');
+  assert.equal(f.session.current.puzzles.length, 30);
+});
+test('a saved era is restored on the next visit', () => {
+  const f = fixture(false, { 'shogun:era': 'sengoku' });
+  assert.equal(f.session.current.eraId, 'sengoku');
+  assert.equal(f.session.current.puzzles.length, 30);
+  const invalid = fixture(false, { 'shogun:era': 'nara' });
+  assert.equal(invalid.session.current.eraId, 'muromachi');
+});
+test('cross-tab updates are ignored for another era’s save key', () => {
+  const f = fixture();
+  const value = JSON.stringify({ guesses: ['aki'], status: 'playing' });
+  assert.equal(f.session.receiveStorage(storageKey('2026-09-18', 'edo'), value), false);
+  assert.deepEqual(f.session.current.state.guesses, []);
+  assert.equal(f.session.receiveStorage(storageKey('2026-09-18'), value), true);
+  assert.deepEqual(f.session.current.state.guesses, ['aki']);
 });

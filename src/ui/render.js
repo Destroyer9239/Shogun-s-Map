@@ -1,5 +1,6 @@
 import { $, escapeHtml as esc } from '../utils/dom.js';
 import { provincesById as byId } from '../data/provinces.js';
+import { eraById } from '../data/eras.js';
 import { direction, shareText, MAX_GUESSES } from '../game/engine.js';
 
 export function createRenderer({ getGame, storage, map, onSources, announce }) {
@@ -9,19 +10,29 @@ export function createRenderer({ getGame, storage, map, onSources, announce }) {
     $('#province-picker').value = selection || '';
     const duplicated = state.guesses.includes(selection);
     $('#place-banner').disabled = !selection || duplicated || state.status !== 'playing';
+    $('#fullscreen-place').disabled = $('#place-banner').disabled;
     $('#selection-hint').textContent = duplicated
       ? 'A banner already stands here. Choose another province.'
       : selection
-        ? `${byId[selection].name} selected. Confirm to use one banner.`
-        : 'Click the map or choose from the list.';
+        ? `${byId[selection].name} · ready to place`
+        : 'Choose on the map or below.';
   }
   function render() {
-    const { date, mode, index, puzzle, state, selection } = getGame();
+    const { date, mode, eraId, puzzles, index, puzzle, state, selection } = getGame();
     let { cluePage } = getGame();
-    $('#puzzle-date').textContent =
-      mode === 'daily'
-        ? `${date} · Japan Standard Time`
-        : 'PRESENTATION & PRACTICE · separate from daily';
+    const era = eraById[eraId];
+    document.body.dataset.era = eraId;
+    $('#era-picker').value = eraId;
+    $('#era-glyph').textContent = era.kanji;
+    $('#era-caption').textContent = era.subtitle;
+    $('#map-era').textContent = `${era.name.toUpperCase()} · ${era.year}`;
+    $('#map-year').textContent = `${era.name} · ${era.year}`;
+    for (const button of document.querySelectorAll('[data-era-choice]'))
+      button.setAttribute('aria-pressed', String(button.dataset.eraChoice === eraId));
+    $('#journey-number').textContent =
+      `JOURNEY ${String(index + 1).padStart(2, '0')} / ${puzzles.length}`;
+    document.body.dataset.journey = String(index + 1);
+    $('#puzzle-date').textContent = mode === 'daily' ? date : 'Free exploration';
     $('#journey-label').textContent = mode === 'daily' ? 'TODAY’S JOURNEY' : 'A PRACTICE JOURNEY';
     $('#puzzle-title').textContent = puzzle.title;
     $('#practice-controls').hidden = mode !== 'practice';
@@ -34,6 +45,7 @@ export function createRenderer({ getGame, storage, map, onSources, announce }) {
     cluePage = Math.min(cluePage, revealed - 1);
     $('#clue-label').textContent = `CLUE ${String(cluePage + 1).padStart(2, '0')} / 05`;
     $('#clue-text').textContent = puzzle.clues[cluePage];
+    $('#fullscreen-clue').textContent = `${era.name} · ${era.year} — ${puzzle.clues[cluePage]}`;
     $('#mobile-clue').textContent = `Clue ${cluePage + 1} · ${puzzle.clues[cluePage]}`;
     $('#clue-dots').innerHTML = Array.from(
       { length: 5 },
@@ -71,7 +83,7 @@ export function createRenderer({ getGame, storage, map, onSources, announce }) {
       .join('');
     $('#selection-controls').hidden = state.status !== 'playing';
     $('#result').hidden = state.status === 'playing';
-    const resultKey = JSON.stringify([mode, puzzle.id, state]);
+    const resultKey = JSON.stringify([mode, eraId, puzzle.id, state]);
     if (state.status === 'playing') previousResultKey = null;
     if (state.status !== 'playing' && resultKey !== previousResultKey) {
       previousResultKey = resultKey;
@@ -101,7 +113,7 @@ export function createRenderer({ getGame, storage, map, onSources, announce }) {
         </div>`;
       $('#share').onclick = async () => {
         const game = getGame();
-        const text = shareText(game.date, game.state, game.mode);
+        const text = shareText(game.date, game.state, game.mode, eraById[game.eraId].name);
         try {
           await navigator.clipboard.writeText(text);
           announce('Result copied. The province name is kept secret.');
@@ -121,7 +133,7 @@ export function createRenderer({ getGame, storage, map, onSources, announce }) {
         ? 'Practice only · daily progress is untouched'
         : 'Daily progress saved on this device';
     updateSelection();
-    map.update(state, puzzle.answer, selection);
+    map.update(state, puzzle.answer, selection, eraId);
   }
 
   return { render, updateSelection };

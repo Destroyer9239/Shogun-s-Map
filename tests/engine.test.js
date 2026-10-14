@@ -23,9 +23,9 @@ test('one global puzzle date at midnight JST, independent of local timezone', ()
   assert.notEqual(storageKey('2026-09-17'), storageKey('2026-09-18'));
 });
 test('published collection repeats predictably and supports dates before epoch', () => {
-  assert.equal(puzzleIndex('2026-09-18', 15), 0);
-  assert.equal(puzzleIndex('2026-10-03', 15), 0);
-  assert.equal(puzzleIndex('2026-09-17', 15), 14);
+  assert.equal(puzzleIndex('2026-09-18', 30), 0);
+  assert.equal(puzzleIndex('2026-10-18', 30), 0);
+  assert.equal(puzzleIndex('2026-09-17', 30), 29);
 });
 test('inspection never requires an engine mutation; unknown and duplicate guesses do not count', () => {
   const first = guess(newState(), 'aki', 'yamashiro', ids);
@@ -122,9 +122,9 @@ test('Kyoto-inspired bloom window and local light boundaries are explicit', () =
   ])
     assert.equal(automaticScene(local(4, 1, h)).time, t);
 });
-test('all 15 researched puzzles have five clues, distinct valid answers and source links', () => {
-  assert.equal(puzzles.length, 15);
-  assert.equal(new Set(puzzles.map((p) => p.answer)).size, 15);
+test('all 30 authored puzzles have five clues, distinct valid answers and source links', () => {
+  assert.equal(puzzles.length, 30);
+  assert.equal(new Set(puzzles.map((p) => p.answer)).size, 30);
   for (const p of puzzles) {
     assert.ok(ids.includes(p.answer));
     assert.equal(p.clues.length, 5);
@@ -145,4 +145,19 @@ test('recorded border evidence supports every explicitly used neighbor pair', ()
   const audit = JSON.parse(fs.readFileSync(new URL('../docs/map-audit.json', import.meta.url)));
   assert.equal(audit.anchors.length, 68);
   for (const pair of audit.adjacency) assert.ok(pair.near > 0, pair.provinces.join('/'));
+});
+
+test('thirty consecutive dates visit every destination before repeating', () => {
+  const indices = Array.from({ length: 30 }, (_, i) =>
+    puzzleIndex(new Date(Date.UTC(2026, 8, 18 + i)).toISOString().slice(0, 10), puzzles.length),
+  );
+  assert.equal(new Set(indices).size, 30);
+  assert.equal(puzzleIndex('2026-10-18', puzzles.length), indices[0]);
+  assert.notEqual(storageKey('2026-09-18'), 'shogun:1450-v1:2026-09-18');
+});
+
+test('each era namespaces its own daily save', () => {
+  assert.equal(storageKey('2026-09-18'), storageKey('2026-09-18', 'muromachi'));
+  assert.equal(storageKey('2026-09-18', 'edo'), 'shogun:eras-v1:edo:2026-09-18');
+  assert.notEqual(storageKey('2026-09-18', 'edo'), storageKey('2026-09-18', 'heian'));
 });

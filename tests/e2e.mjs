@@ -26,11 +26,11 @@ async function context({ tutorial = true, storage = true, images = true, mobile 
         });
         return;
       }
-      if (tutorial) localStorage.setItem('shogun:tutorial', 'seen');
+      if (tutorial) localStorage.setItem('shogun:tutorial', 'table-v2');
       if (!localStorage.getItem('shogun:settings'))
         localStorage.setItem(
           'shogun:settings',
-          JSON.stringify({ season: 'spring', time: 'morning', motion: 'system', quality: 'auto' }),
+          JSON.stringify({ season: 'spring', motion: 'system', quality: 'auto' }),
         );
     },
     { tutorial, storage },
@@ -38,6 +38,15 @@ async function context({ tutorial = true, storage = true, images = true, mobile 
   if (!images) await p.route('**/*.webp', (r) => r.abort());
   await p.goto(root);
   return { c, p };
+}
+/** Walk the four-step rehearsal, which never touches daily or practice saves. */
+async function tutorial(p) {
+  await p.locator('#tutorial-next').click();
+  await p.locator('#tutorial-province').click();
+  await p.locator('#tutorial-next').click();
+  await p.locator('#tutorial-place').click();
+  await p.locator('#tutorial-next').click();
+  await p.locator('#begin').click();
 }
 async function choose(p, id) {
   await p.locator('#province-picker').selectOption(id);
@@ -58,26 +67,31 @@ async function check(name, fn) {
   }
 }
 try {
-  await check('first visit, tutorial, source spoiler protection, scene preset', async () => {
-    const { c, p } = await context({ tutorial: false });
-    await expect(p.locator('#modal')).toBeVisible();
-    await expect(p.getByRole('button', { name: 'Unfold the map' })).toBeVisible();
-    await p.locator('#begin').click();
-    await expect(p.locator('#modal')).not.toBeVisible();
-    await expect(p.locator('#remaining')).toHaveText('5 banners remaining');
-    await p.locator('#about').click();
-    await expect(p.locator('#modal-content')).toContainText('unlock at the end');
-    await p.keyboard.press('Escape');
-    await p.locator('#scene-button').click();
-    await p.locator('#spring-sunrise').click();
-    await expect(p.locator('body')).toHaveAttribute('data-season', 'spring');
-    await expect(p.locator('body')).toHaveAttribute('data-time', 'morning');
-    await p.waitForFunction(() =>
-      document.querySelector('#landscape').style.backgroundImage.includes('spring'),
-    );
-    await p.screenshot({ path: 'test-results/spring-desktop.png', fullPage: true });
-    await c.close();
-  });
+  await check(
+    'first visit, interactive tutorial, source spoiler protection, local lighting',
+    async () => {
+      const { c, p } = await context({ tutorial: false });
+      await expect(p.locator('#modal')).toBeVisible();
+      await expect(p.locator('#modal-title')).toHaveText('A place to pause.');
+      await tutorial(p);
+      await expect(p.locator('#modal')).not.toBeVisible();
+      await expect(p.locator('#remaining')).toHaveText('5 banners remaining');
+      await p.locator('#about').click();
+      await expect(p.locator('#modal-content')).toContainText('unlock at the end');
+      await p.keyboard.press('Escape');
+      // Lighting follows the computer clock, so there is no light preference to set.
+      await p.locator('#scene-button').click();
+      await expect(p.locator('#time-setting')).toHaveCount(0);
+      await p.keyboard.press('Escape');
+      await expect(p.locator('body')).toHaveAttribute('data-season', 'spring');
+      await expect(p.locator('body')).toHaveAttribute('data-time', 'evening');
+      await p.waitForFunction(() =>
+        document.querySelector('#landscape').style.backgroundImage.includes('spring'),
+      );
+      await p.screenshot({ path: 'test-results/spring-desktop.png', fullPage: true });
+      await c.close();
+    },
+  );
   await check(
     'map and keyboard inspection are free; wrong guess, duplicate, bearing and persistence',
     async () => {
@@ -155,7 +169,7 @@ try {
     await expect(p.locator('#puzzle-title')).toHaveText('The water at the center');
     await expect(p.locator('#remaining')).toContainText('5');
     const old = await p.evaluate(() =>
-      JSON.parse(localStorage.getItem('shogun:1450-v1:2026-09-18')),
+      JSON.parse(localStorage.getItem('shogun:1450-v2-30:2026-09-18')),
     );
     expect(old.guesses).toEqual(['satsuma']);
     await c.close();
@@ -173,8 +187,16 @@ try {
           season,
         );
       }
-      for (const time of ['afternoon', 'evening', 'night', 'morning']) {
-        await p.locator('#time-setting').selectOption(time);
+      // There is no light selector; the scene grades itself from the local clock.
+      await expect(p.locator('#time-setting')).toHaveCount(0);
+      for (const [utc, time] of [
+        ['2026-09-18T14:00:00Z', 'morning'],
+        ['2026-09-18T20:00:00Z', 'afternoon'],
+        ['2026-09-19T01:00:00Z', 'evening'],
+        ['2026-09-19T06:00:00Z', 'night'],
+      ]) {
+        await p.clock.setSystemTime(new Date(utc));
+        await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
         await expect(p.locator('body')).toHaveAttribute('data-time', time);
       }
       await p.locator('#motion-setting').selectOption('reduce');
@@ -222,7 +244,7 @@ try {
   });
   await check('blocked local storage preserves the current tab’s guesses', async () => {
     const { c, p } = await context({ storage: false });
-    await p.locator('#begin').click();
+    await tutorial(p);
     await place(p, 'satsuma');
     await place(p, 'higo');
     await expect(p.locator('#guess-history li')).toHaveCount(2);
@@ -236,13 +258,9 @@ try {
   });
   await check('pointer inspection, drag pan, and stable banner rendering', async () => {
     const { c, p } = await context();
-    const point = await p.locator('.province-name[data-id="satsuma"]').evaluate((el) => {
-      const pt = new DOMPoint(
-        Number(el.getAttribute('x')),
-        Number(el.getAttribute('y')),
-      ).matrixTransform(el.getScreenCTM());
-      return { x: pt.x, y: pt.y };
-    });
+    // Labels are now placed by transform, so take the drawn box rather than x/y.
+    const box = await p.locator('.province-name[data-id="satsuma"]').boundingBox();
+    const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
     await p.mouse.click(point.x, point.y);
     await expect(p.locator('#province-picker')).toHaveValue('satsuma');
     await expect(p.locator('#remaining')).toContainText('5');
@@ -251,16 +269,18 @@ try {
     await choose(p, 'higo');
     await p.locator('[data-clue="0"]').click();
     expect(await banner.evaluate((el) => el.isConnected)).toBe(true);
-    const camera = p.locator('#map-camera');
-    const before = await camera.getAttribute('transform');
+    // Panning redraws the SVG viewport instead of scaling a camera group.
+    const svg = p.locator('#province-map');
+    const before = await svg.getAttribute('viewBox');
+    await p.locator('#zoom-in').click();
     await p.mouse.move(point.x, point.y);
     await p.mouse.down();
     await p.mouse.move(point.x + 40, point.y - 25, { steps: 5 });
     await p.mouse.up();
-    expect(await camera.getAttribute('transform')).not.toBe(before);
+    expect(await svg.getAttribute('viewBox')).not.toBe(before);
     await expect(p.locator('#guess-history li')).toHaveCount(1);
     await p.locator('#reset-view').click();
-    await expect(camera).toHaveAttribute('transform', before);
+    await expect(svg).toHaveAttribute('viewBox', before);
     await place(p, 'yamashiro');
     const result = await p.locator('.victory-seal').elementHandle();
     await p.locator('[data-clue="0"]').click();
@@ -295,6 +315,66 @@ try {
       await expect(p.locator('#place-banner')).toBeEnabled();
       await p.screenshot({ path: 'test-results/layout-' + width + '.png', fullPage: true });
     }
+    await c.close();
+  });
+  await check('all thirty practice journeys, final day, next-cycle rollover', async () => {
+    const { c, p } = await context();
+    await p.locator('#practice-mode').click();
+    await expect(p.locator('#practice-puzzle option')).toHaveCount(30);
+    await p.locator('#practice-puzzle').selectOption('29');
+    await expect(p.locator('#journey-number')).toHaveText('JOURNEY 30 / 30');
+    await place(p, 'satsuma');
+    await expect(p.locator('#result')).toContainText('Found in 1');
+    await p.locator('#daily-mode').click();
+    await p.clock.setSystemTime(new Date('2026-10-17T00:00:00Z'));
+    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await expect(p.locator('#journey-number')).toHaveText('JOURNEY 30 / 30');
+    await p.clock.setSystemTime(new Date('2026-10-18T00:00:00Z'));
+    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await expect(p.locator('#journey-number')).toHaveText('JOURNEY 01 / 30');
+    await expect(p.locator('#remaining')).toHaveText('5 banners remaining');
+    await c.close();
+  });
+  await check('legacy saves carry forward only for an unchanged destination', async () => {
+    const { c, p } = await context();
+    await p.evaluate(() => {
+      localStorage.removeItem('shogun:1450-v2-30:2026-09-18');
+      localStorage.setItem(
+        'shogun:1450-v1:2026-09-18',
+        JSON.stringify({ guesses: ['satsuma'], status: 'playing' }),
+      );
+    });
+    await p.reload();
+    await expect(p.locator('#guess-history li')).toHaveCount(1);
+    await p.evaluate(() =>
+      localStorage.setItem(
+        'shogun:1450-v1:2026-10-03',
+        JSON.stringify({ guesses: ['yamashiro'], status: 'won' }),
+      ),
+    );
+    await p.clock.setSystemTime(new Date('2026-10-03T00:00:00Z'));
+    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await expect(p.locator('#journey-number')).toHaveText('JOURNEY 16 / 30');
+    await expect(p.locator('#guess-history li')).toHaveCount(0);
+    await expect(p.locator('#remaining')).toHaveText('5 banners remaining');
+    await c.close();
+  });
+  await check('switching era keeps each age’s daily progress separate', async () => {
+    const { c, p } = await context();
+    await place(p, 'satsuma');
+    await expect(p.locator('#guess-history li')).toHaveCount(1);
+    await p.locator('#era-picker').selectOption('edo');
+    await expect(p.locator('body')).toHaveAttribute('data-era', 'edo');
+    await expect(p.locator('#guess-history li')).toHaveCount(0);
+    await place(p, 'higo');
+    await p.locator('[data-era-choice="muromachi"]').click();
+    await expect(p.locator('body')).toHaveAttribute('data-era', 'muromachi');
+    await expect(p.locator('#guess-history li')).toHaveCount(1);
+    await p.reload();
+    await expect(p.locator('#guess-history li')).toHaveCount(1);
+    const keys = await p.evaluate(() => Object.keys(localStorage).sort());
+    expect(keys).toContain('shogun:1450-v2-30:2026-09-18');
+    expect(keys).toContain('shogun:eras-v1:edo:2026-09-18');
     await c.close();
   });
   expect(errors).toEqual([]);

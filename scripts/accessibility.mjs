@@ -13,13 +13,7 @@ try {
   });
   const page = await context.newPage();
   await page.goto(server.url);
-  for (const view of ['tutorial', 'game', 'settings', 'mobile']) {
-    if (view === 'game') await page.locator('#begin').click();
-    if (view === 'settings') await page.locator('#scene-button').click();
-    if (view === 'mobile') {
-      await page.keyboard.press('Escape');
-      await page.setViewportSize({ width: 390, height: 844 });
-    }
+  async function audit(view) {
     const result = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
       .analyze();
@@ -32,6 +26,23 @@ try {
       })),
     });
   }
+  // The tutorial opens itself on a first visit; audit each of its four steps.
+  await audit('tutorial-intro');
+  await page.locator('#tutorial-next').click();
+  await audit('tutorial-select');
+  await page.locator('#tutorial-province').click();
+  await page.locator('#tutorial-next').click();
+  await audit('tutorial-banner');
+  await page.locator('#tutorial-place').click();
+  await page.locator('#tutorial-next').click();
+  await audit('tutorial-finish');
+  await page.locator('#begin').click();
+  await audit('game');
+  await page.locator('#scene-button').click();
+  await audit('settings');
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await audit('mobile');
   console.log(JSON.stringify(reports, null, 2));
   assert.equal(
     reports.reduce((sum, report) => sum + report.violations.length, 0),

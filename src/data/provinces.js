@@ -1,4 +1,4 @@
-import provinces from './provinces.json';
+import provinces from './provinces.json' with { type: 'json' };
 
 export { provinces };
 export const provinceIds = provinces.map((province) => province.id);

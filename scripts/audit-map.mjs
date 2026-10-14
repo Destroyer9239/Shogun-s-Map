@@ -93,6 +93,21 @@ const neighbors = {
   bizen: ['harima', 'bitchu', 'mimasaka'],
   chikuzen: ['hizen', 'buzen', 'chikugo'],
   mutsu: ['dewa'],
+  dewa: ['echigo'],
+  echigo: ['shinano'],
+  noto: ['kaga', 'etchu'],
+  kaga: ['echizen', 'etchu'],
+  hida: ['etchu', 'mino', 'shinano'],
+  mino: ['omi', 'owari'],
+  harima: ['bizen', 'tajima'],
+  bitchu: ['bizen', 'bingo'],
+  bingo: ['aki'],
+  suo: ['aki', 'nagato'],
+  iwami: ['izumo', 'aki'],
+  iyo: ['tosa', 'sanuki'],
+  tosa: ['awa-shikoku'],
+  higo: ['satsuma', 'hyuga'],
+  satsuma: ['osumi'],
 };
 await page.setContent(
   '<svg xmlns="http://www.w3.org/2000/svg">' +
