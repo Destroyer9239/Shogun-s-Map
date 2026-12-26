@@ -1,5 +1,3 @@
-import { assetUrl } from '../utils/asset-url.js';
-
 // Static document structure; dynamic game state is rendered separately.
 export function appTemplate({ provinces, puzzles, eras, storageAvailable }) {
   return /* HTML */ `
@@ -12,8 +10,8 @@ export function appTemplate({ provinces, puzzles, eras, storageAvailable }) {
     </div>
     <a class="skip-link" href="#province-picker">Skip to province selection</a>
     <header class="masthead">
-      <a class="brand" href="${assetUrl('')}" aria-label="The Shogun’s Map home"
-        ><img src="${assetUrl('assets/seal.svg')}" alt="" />
+      <a class="brand" href="/" aria-label="The Shogun’s Map home"
+        ><img src="/assets/seal.svg" alt="" />
         <div>
           <h1>The Shogun’s Map</h1>
           <span>A JOURNEY THROUGH JAPAN</span>

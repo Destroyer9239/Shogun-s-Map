@@ -1,6 +1,5 @@
 import { automaticScene } from '../game/engine.js';
 import { createSoundscape } from './audio.js';
-import { assetUrl } from '../utils/asset-url.js';
 
 export function createEnvironment(settings, onChange) {
   const bg = document.querySelector('#landscape');
@@ -27,7 +26,7 @@ export function createEnvironment(settings, onChange) {
     const light =
       settings.quality === 'light' ||
       (settings.quality === 'auto' && navigator.connection?.saveData);
-    const path = assetUrl(`assets/${season}${light ? '-small' : ''}.webp`);
+    const path = `/assets/${season}${light ? '-small' : ''}.webp`;
     if (active !== path) {
       active = path;
       const current = ++token;
