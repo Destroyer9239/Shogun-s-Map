@@ -161,3 +161,7 @@ Next session: the merge is complete and committed; there is no pending implement
 The pasted six-stage visual-overhaul brief describes work this edition already contains (see the
 September 21 and September 23 sections above) — confirm with the user what remains wanted before
 starting new feature work, rather than rebuilding it.
+
+## December 27, 2026 — GitHub Pages
+
+The game can now be served from a folder as well as a site root. `src/utils/asset-url.js` builds every public file path from Vite's `BASE_URL`, and `vite.config.js` uses `base: './'`. `.github/workflows/pages.yml` publishes `main`. It needs Settings → Pages → Source set to GitHub Actions once, before the first run. Verification results are in the pull request. The README now shows a preview image.

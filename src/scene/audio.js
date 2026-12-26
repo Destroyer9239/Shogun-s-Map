@@ -1,7 +1,9 @@
+import { assetUrl } from '../utils/asset-url.js';
+
 export const tracks = [
   {
     title: 'Ishikari Lore',
-    src: '/assets/music/ishikari-lore.mp3',
+    src: assetUrl('assets/music/ishikari-lore.mp3'),
     author: 'Kevin MacLeod (incompetech.com)',
     source: 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100192',
     license: 'CC BY 4.0',
@@ -9,7 +11,7 @@ export const tracks = [
   },
   {
     title: 'Finding Movement',
-    src: '/assets/music/finding-movement.mp3',
+    src: assetUrl('assets/music/finding-movement.mp3'),
     author: 'Kevin MacLeod (incompetech.com)',
     source: 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100693',
     license: 'CC BY 4.0',

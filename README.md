@@ -2,6 +2,8 @@
 
 A playable daily geography mystery across five ages of Japan: Heian (1150), Kamakura (1300), Muromachi (1450), Sengoku (1565), and Edo (1700). Explore 68 historical provinces, follow five progressive clues, and confirm each guess by placing a banner. There is no countdown.
 
+![The game's map on a garden table in spring](docs/previews/spring-desktop.png)
+
 ## Play locally
 
 Use Node.js 22.13+ on the 22.x line, or Node.js 24+. Development and verification use Node 24.
@@ -13,7 +15,7 @@ npm run dev
 
 Open [the local game](http://127.0.0.1:5173). For a production preview, run `npm run build`, then `npm run preview` and open [port 4173](http://127.0.0.1:4173).
 
-The `dist/` directory is a complete static website. Serve it over HTTP at the site root. No backend, account, API key, paid service, or live AI call is required. A public deployment is not included.
+The `dist/` directory is a complete static website. Serve it over HTTP from a site root or any folder; `.github/workflows/pages.yml` publishes it to GitHub Pages. No backend, account, API key, paid service, or live AI call is required. A public deployment is not included.
 
 ## Included
 
