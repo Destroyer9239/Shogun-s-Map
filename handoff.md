@@ -161,3 +161,7 @@ Next session: the merge is complete and committed; there is no pending implement
 The pasted six-stage visual-overhaul brief describes work this edition already contains (see the
 September 21 and September 23 sections above) — confirm with the user what remains wanted before
 starting new feature work, rather than rebuilding it.
+
+## December 27, 2026 — README play link
+
+The README now links to the live game at https://shogun-s-map.vercel.app and shows a preview image. Vercel deploys `main` automatically. No game code changed.
